@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: staging
+resources:
+  - ../base
+patches:
+  - target:
+      kind: Ingress
+      name: todo-app
+    patch: |-
+      - op: add
+        path: /spec/rules/0/host
+        value: staging.localhost
+  - target:
+      kind: Deployment
+      name: broadcaster
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: LOG_ONLY
+            value: "true"
+images:
+  - name: dwk-todo-app
+    newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-todo-app
+    newTag: 3195f144cc93f85b0bab05177b1d79545e0e5912
+  - name: dwk-todo-backend
+    newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-todo-backend
+    newTag: 3195f144cc93f85b0bab05177b1d79545e0e5912
+  - name: dwk-broadcaster
+    newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-broadcaster
+    newTag: 3195f144cc93f85b0bab05177b1d79545e0e5912
+  - name: dwk-todo-job
+    newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-todo-job
+    newTag: 3195f144cc93f85b0bab05177b1d79545e0e5912

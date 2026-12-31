@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../postgres
+  - project.yaml
+  - todo-app-deployment.yaml
+  - photo-claim.yaml
+  - todo-app-service.yaml
+  - ingress.yaml
+  - todo-backend-deployment.yaml
+  - todo-backend-service.yaml
+  - nats.yaml
+  - broadcaster-deployment.yaml
+  - cronjob.yaml

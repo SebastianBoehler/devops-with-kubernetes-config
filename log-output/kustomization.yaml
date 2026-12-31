@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: exercises
+resources:
+  - ../postgres
+  - ping-pong-deployment.yaml
+  - ping-pong-service.yaml
+  - configmap.yaml
+  - log-output-deployment.yaml
+  - log-output-service.yaml
+images:
+  - name: dwk-log-output
+    newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-log-output
+    newTag: 3195f144cc93f85b0bab05177b1d79545e0e5912
+  - name: dwk-ping-pong
+    newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-ping-pong
+    newTag: 3195f144cc93f85b0bab05177b1d79545e0e5912

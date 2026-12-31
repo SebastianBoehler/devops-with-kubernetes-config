@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: todo-backup
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: todo-backup
+spec:
+  schedule: "0 2 * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: dump
+              image: postgres:17
+              envFrom:
+                - configMapRef:
+                    name: postgres-client
+                - secretRef:
+                    name: postgres-password
+              command: ["/bin/sh", "-ec"]
+              args:
+                - |
+                  pg_dump --no-password -Fc -f /backup/todos.tmp
+                  pg_restore --list /backup/todos.tmp > /dev/null
+                  mv /backup/todos.tmp /backup/todos.dump
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 32Mi
+                limits:
+                  cpu: 250m
+                  memory: 128Mi
+              volumeMounts:
+                - name: archive
+                  mountPath: /backup
+          volumes:
+            - name: archive
+              persistentVolumeClaim:
+                claimName: todo-backup
