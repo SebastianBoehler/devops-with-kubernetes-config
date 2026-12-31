@@ -17,13 +17,13 @@ patches:
 images:
   - name: dwk-todo-app
     newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-todo-app
-    newTag: 41014be0ef38b7ee9d8a43298aa09bb31a96f688
+    newTag: 16ab7914d6160dfb4f8cef0df48608c7e0b3a5c5
   - name: dwk-todo-backend
     newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-todo-backend
-    newTag: 41014be0ef38b7ee9d8a43298aa09bb31a96f688
+    newTag: 16ab7914d6160dfb4f8cef0df48608c7e0b3a5c5
   - name: dwk-broadcaster
     newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-broadcaster
-    newTag: 41014be0ef38b7ee9d8a43298aa09bb31a96f688
+    newTag: 16ab7914d6160dfb4f8cef0df48608c7e0b3a5c5
   - name: dwk-todo-job
     newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-todo-job
-    newTag: 41014be0ef38b7ee9d8a43298aa09bb31a96f688
+    newTag: 16ab7914d6160dfb4f8cef0df48608c7e0b3a5c5
