@@ -11,7 +11,7 @@ resources:
 images:
   - name: dwk-log-output
     newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-log-output
-    newTag: 5fdacbd24b2ea58e438b0db2ece0eb19767bcdff
+    newTag: a58be588de00dce8f1b6dc6835d1fac829054637
   - name: dwk-ping-pong
     newName: ghcr.io/sebastianboehler/devops-with-kubernetes/dwk-ping-pong
-    newTag: 5fdacbd24b2ea58e438b0db2ece0eb19767bcdff
+    newTag: a58be588de00dce8f1b6dc6835d1fac829054637
